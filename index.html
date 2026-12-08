@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0284c7">
+<meta name="description" content="Sains Seru SD: latihan IPA kelas 4, 5, dan 6 per topik dengan pembahasan dan analisis skor.">
+<title>Sains Seru SD — Latihan IPA Kelas 4-6</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--biru:#0284c7;--biru-d:#075985;--hijau:#16a34a;--soft:#e0f2fe;--latar:#f0f9ff;--ink:#102a43;--muted:#526d82;--card:#fff;--ok:#15803d;--ok-bg:#dcfce7;--salah:#b91c1c;--salah-bg:#fee2e2;--kuning:#b45309;--kuning-bg:#fef3c7;--garis:#bae6fd;--radius:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--ink);padding:0 14px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.5}
+header.appbar{position:sticky;top:0;z-index:20;background:var(--latar);padding:12px 0 8px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--biru);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+header.appbar h1{font-size:19px;margin:0;line-height:1.2}
+header.appbar p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.badge{margin-left:auto;flex:none;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--kuning-bg);color:var(--kuning);border:1px solid #fcd34d}
+.badge.penuh{background:var(--ok-bg);color:var(--ok);border-color:#86efac}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(2,132,199,.08);border:1px solid var(--garis)}
+.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:0 0 6px;font-size:15px}
+.note{font-size:13px;color:var(--muted);margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--biru);color:#fff;font-weight:700;border:none;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;min-height:48px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--biru-d);border:2px solid var(--soft)}
+.btn.lebar{width:100%}
+.tumpuk{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.kelas-row{display:flex;gap:8px;margin-top:10px}
+.kelas-btn{flex:1;padding:12px 6px;border-radius:12px;border:2px solid var(--soft);background:#fff;font-weight:800;font-size:16px;color:var(--biru-d);cursor:pointer;min-height:52px}
+.kelas-btn.aktif{background:var(--biru);color:#fff;border-color:var(--biru)}
+.topik{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--garis);border-radius:14px;padding:14px;cursor:pointer;margin-top:10px;box-shadow:0 3px 10px rgba(2,132,199,.06)}
+.topik .info{flex:1;min-width:0}.topik .nama{font-weight:700;font-size:16px}.topik .meta{font-size:12px;color:var(--muted)}
+.chip{flex:none;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.chip.gratis{background:var(--ok-bg);color:var(--ok)}.chip.kunci{background:var(--kuning-bg);color:var(--kuning)}
+.bar{height:10px;background:#e0f2fe;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--biru);border-radius:99px}
+.bar.ok>i{background:var(--ok)}.bar.warn>i{background:#d97706}.bar.low>i{background:var(--salah)}
+.soal-teks{font-size:19px;font-weight:600}
+.opsi{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--garis);border-radius:12px;padding:14px;margin-top:8px;font-size:17px;cursor:pointer;min-height:52px}
+.opsi.benar{border-color:var(--ok);background:var(--ok-bg)}
+.opsi.salah{border-color:var(--salah);background:var(--salah-bg)}
+.opsi:disabled{cursor:default}
+.pembahasan{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--garis);font-size:15px}
+input.kode{width:100%;padding:13px;border:2px solid var(--garis);border-radius:12px;font-size:16px;text-transform:uppercase}
+.skor-besar{font-size:40px;font-weight:800;text-align:center;color:var(--biru-d)}
+.bintang{text-align:center;font-size:26px;letter-spacing:4px}
+.fakta{background:#ecfeff;border:1px solid #a5f3fc;border-radius:12px;padding:12px;font-size:14px}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="logo">IPA</div>
+  <div><h1>Sains Seru SD</h1><p>Latihan IPA kelas 4, 5, dan 6</p></div>
+  <span class="badge" id="badge">Demo Gratis</span>
+</header>
+<main id="app"></main>
+<footer>Toko Aplikasi Edukasi AwwanMahda • Latihan IPA per topik dengan pembahasan.</footer>
+<script>
+"use strict";
+const DATA = {"soal": [{"kelas": 4, "topik": "Makhluk Hidup & Lingkungannya", "soal": "Ciri makhluk hidup yang membedakannya dari benda tak hidup adalah …", "pilihan": ["Bernapas", "Berwarna", "Berbentuk", "Berada di tempat"], "jawaban": 0, "pembahasan": "Makhluk hidup bernapas, tumbuh, bergerak, dan berkembang biak.", "id": "S001"}, {"kelas": 4, "topik": "Makhluk Hidup & Lingkungannya", "soal": "Hewan yang makan tumbuhan disebut …", "pilihan": ["Karnivora", "Herbivora", "Omnivora", "Insektivora"], "jawaban": 1, "pembahasan": "Herbivora adalah hewan pemakan tumbuhan, contohnya sapi dan kelinci.", "id": "S002"}, {"kelas": 4, "topik": "Makhluk Hidup & Lingkungannya", "soal": "Tempat hidup alami makhluk hidup disebut …", "pilihan": ["Orbit", "Atmosfer", "Habitat", "Poros"], "jawaban": 2, "pembahasan": "Habitat adalah tempat makhluk hidup tinggal dan memenuhi kebutuhannya.", "id": "S003"}, {"kelas": 4, "topik": "Makhluk Hidup & Lingkungannya", "soal": "Kebutuhan utama tumbuhan untuk hidup adalah …", "pilihan": ["Plastik", "Batu", "Karet", "Air dan cahaya"], "jawaban": 3, "pembahasan": "Tumbuhan membutuhkan air, cahaya, udara, dan zat hara untuk tumbuh.", "id": "S004"}, {"kelas": 4, "topik": "Makhluk Hidup & Lingkungannya", "soal": "Ikan bernapas menggunakan …", "pilihan": ["Insang", "Paru-paru", "Trakea", "Kulit saja"], "jawaban": 0, "pembahasan": "Insang membantu ikan mengambil oksigen yang terlarut dalam air.", "id": "S005"}, {"kelas": 4, "topik": "Bagian Tumbuhan", "soal": "Bagian tumbuhan yang menyerap air dari tanah adalah …", "pilihan": ["Bunga", "Akar", "Buah", "Daun"], "jawaban": 1, "pembahasan": "Akar menyerap air dan zat hara dari dalam tanah.", "id": "S006"}, {"kelas": 4, "topik": "Bagian Tumbuhan", "soal": "Fotosintesis terutama terjadi di …", "pilihan": ["Akar", "Batang kayu", "Daun", "Biji"], "jawaban": 2, "pembahasan": "Daun mengandung klorofil yang membantu tumbuhan membuat makanan.", "id": "S007"}, {"kelas": 4, "topik": "Bagian Tumbuhan", "soal": "Bagian tumbuhan tempat biji berada adalah …", "pilihan": ["Akar", "Daun", "Ranting", "Buah"], "jawaban": 3, "pembahasan": "Biji umumnya berada di dalam buah setelah bunga mengalami penyerbukan dan pembuahan.", "id": "S008"}, {"kelas": 4, "topik": "Bagian Tumbuhan", "soal": "Batang tumbuhan berfungsi untuk …", "pilihan": ["Menopang dan mengangkut air", "Membuat bau", "Menangkap serangga", "Menyimpan suara"], "jawaban": 0, "pembahasan": "Batang menopang tumbuhan dan mengangkut air serta makanan.", "id": "S009"}, {"kelas": 4, "topik": "Bagian Tumbuhan", "soal": "Gas yang dikeluarkan tumbuhan saat fotosintesis adalah …", "pilihan": ["Karbon dioksida", "Oksigen", "Nitrogen", "Hidrogen"], "jawaban": 1, "pembahasan": "Fotosintesis menghasilkan oksigen yang dilepaskan ke udara.", "id": "S010"}, {"kelas": 4, "topik": "Wujud Benda", "soal": "Air yang dipanaskan hingga mendidih berubah menjadi …", "pilihan": ["Es", "Embun", "Uap air", "Salju"], "jawaban": 2, "pembahasan": "Air yang mendidih berubah menjadi uap air.", "id": "S011"}, {"kelas": 4, "topik": "Wujud Benda", "soal": "Perubahan wujud dari cair menjadi padat disebut …", "pilihan": ["Mencair", "Menguap", "Mengembun", "Membeku"], "jawaban": 3, "pembahasan": "Air yang berubah menjadi es disebut membeku.", "id": "S012"}, {"kelas": 4, "topik": "Wujud Benda", "soal": "Contoh benda gas adalah …", "pilihan": ["Udara", "Batu", "Minyak", "Pasir"], "jawaban": 0, "pembahasan": "Udara adalah benda gas yang mengisi ruang di sekitar kita.", "id": "S013"}, {"kelas": 4, "topik": "Wujud Benda", "soal": "Es yang dibiarkan di tempat hangat akan …", "pilihan": ["Membeku", "Mencair", "Berubah jadi batu", "Berubah jadi kayu"], "jawaban": 1, "pembahasan": "Es menerima panas dari lingkungan sehingga mencair menjadi air.", "id": "S014"}, {"kelas": 4, "topik": "Wujud Benda", "soal": "Benda padat memiliki bentuk yang …", "pilihan": ["Selalu mengikuti wadah", "Menyebar ke segala arah", "Tetap", "Tidak dapat dilihat"], "jawaban": 2, "pembahasan": "Benda padat bentuknya tetap walaupun dipindahkan.", "id": "S015"}, {"kelas": 4, "topik": "Gaya & Gerak", "soal": "Gaya yang menarik benda ke Bumi disebut …", "pilihan": ["Gesek", "Magnet", "Pegas", "Gravitasi"], "jawaban": 3, "pembahasan": "Gravitasi Bumi menarik benda ke arah Bumi.", "id": "S016"}, {"kelas": 4, "topik": "Gaya & Gerak", "soal": "Sepeda melambat saat direm karena ada gaya …", "pilihan": ["Gesek", "Magnet", "Listrik", "Pegas"], "jawaban": 0, "pembahasan": "Rem menimbulkan gaya gesek yang memperlambat gerak sepeda.", "id": "S017"}, {"kelas": 4, "topik": "Gaya & Gerak", "soal": "Benda yang didorong lebih kuat biasanya bergerak …", "pilihan": ["Lebih lambat", "Lebih cepat", "Berhenti", "Berubah warna"], "jawaban": 1, "pembahasan": "Dorongan yang lebih kuat membuat benda bergerak lebih cepat.", "id": "S018"}, {"kelas": 4, "topik": "Gaya & Gerak", "soal": "Tarikan dan dorongan disebut …", "pilihan": ["Suhu", "Cahaya", "Gaya", "Bunyi"], "jawaban": 2, "pembahasan": "Gaya adalah tarikan atau dorongan yang dapat mengubah gerak benda.", "id": "S019"}, {"kelas": 4, "topik": "Gaya & Gerak", "soal": "Magnet dapat menarik benda yang terbuat dari …", "pilihan": ["Kayu", "Plastik", "Kertas", "Besi"], "jawaban": 3, "pembahasan": "Magnet menarik benda logam tertentu seperti besi dan baja.", "id": "S020"}, {"kelas": 4, "topik": "Energi di Sekitar Kita", "soal": "Sumber energi utama bagi kehidupan di Bumi adalah …", "pilihan": ["Matahari", "Bulan", "Baterai", "Api unggun"], "jawaban": 0, "pembahasan": "Matahari memberi cahaya dan panas yang penting bagi kehidupan.", "id": "S021"}, {"kelas": 4, "topik": "Energi di Sekitar Kita", "soal": "Pada lampu, energi listrik terutama diubah menjadi …", "pilihan": ["Bunyi", "Cahaya dan panas", "Gerak", "Energi kimia makanan"], "jawaban": 1, "pembahasan": "Lampu mengubah energi listrik menjadi cahaya, dan sebagian menjadi panas.", "id": "S022"}, {"kelas": 4, "topik": "Energi di Sekitar Kita", "soal": "Alat yang mengubah energi gerak menjadi energi listrik adalah …", "pilihan": ["Setrika", "Kipas angin", "Generator", "Kompor"], "jawaban": 2, "pembahasan": "Generator menghasilkan energi listrik dari gerak putaran.", "id": "S023"}, {"kelas": 4, "topik": "Energi di Sekitar Kita", "soal": "Makanan memberi tubuh energi …", "pilihan": ["Cahaya", "Bunyi", "Magnet", "Kimia"], "jawaban": 3, "pembahasan": "Energi kimia dalam makanan digunakan tubuh untuk beraktivitas.", "id": "S024"}, {"kelas": 4, "topik": "Energi di Sekitar Kita", "soal": "Menghemat energi listrik dapat dilakukan dengan …", "pilihan": ["Mematikan lampu saat tidak dipakai", "Menyalakan semua lampu", "Membuka kulkas lama-lama", "Menggunakan alat rusak"], "jawaban": 0, "pembahasan": "Mematikan lampu yang tidak dipakai membantu menghemat listrik.", "id": "S025"}, {"kelas": 4, "topik": "Bumi & Cuaca", "soal": "Alat untuk mengukur suhu udara adalah …", "pilihan": ["Barometer", "Termometer", "Anemometer", "Higrometer"], "jawaban": 1, "pembahasan": "Termometer digunakan untuk mengukur suhu.", "id": "S026"}, {"kelas": 4, "topik": "Bumi & Cuaca", "soal": "Awan terbentuk dari …", "pilihan": ["Asap kendaraan saja", "Debu tanah", "Uap air yang mengembun", "Pasir laut"], "jawaban": 2, "pembahasan": "Uap air yang naik dan mendingin mengembun menjadi titik-titik air pembentuk awan.", "id": "S027"}, {"kelas": 4, "topik": "Bumi & Cuaca", "soal": "Hujan terjadi ketika titik-titik air di awan …", "pilihan": ["Membeku semua", "Berubah jadi api", "Hilang", "Jatuh ke Bumi"], "jawaban": 3, "pembahasan": "Hujan terjadi saat titik-titik air cukup berat lalu jatuh ke Bumi.", "id": "S028"}, {"kelas": 4, "topik": "Bumi & Cuaca", "soal": "Musim di Indonesia umumnya adalah …", "pilihan": ["Hujan dan kemarau", "Salju dan panas", "Gugur dan salju", "Semi dan gugur"], "jawaban": 0, "pembahasan": "Indonesia umumnya mengalami musim hujan dan musim kemarau.", "id": "S029"}, {"kelas": 4, "topik": "Bumi & Cuaca", "soal": "Angin adalah udara yang …", "pilihan": ["Diam", "Bergerak", "Membeku", "Berubah jadi air"], "jawaban": 1, "pembahasan": "Angin adalah udara yang bergerak dari daerah bertekanan tinggi ke daerah bertekanan rendah.", "id": "S030"}, {"kelas": 5, "topik": "Organ Tubuh Manusia", "soal": "Organ yang memompa darah ke seluruh tubuh adalah …", "pilihan": ["Paru-paru", "Ginjal", "Jantung", "Lambung"], "jawaban": 2, "pembahasan": "Jantung memompa darah ke seluruh tubuh.", "id": "S031"}, {"kelas": 5, "topik": "Organ Tubuh Manusia", "soal": "Pertukaran oksigen dan karbon dioksida terjadi di …", "pilihan": ["Jantung", "Hati", "Usus", "Paru-paru"], "jawaban": 3, "pembahasan": "Di paru-paru, oksigen masuk ke darah dan karbon dioksida dikeluarkan.", "id": "S032"}, {"kelas": 5, "topik": "Organ Tubuh Manusia", "soal": "Organ yang menyaring darah dan membentuk urine adalah …", "pilihan": ["Ginjal", "Paru-paru", "Lambung", "Kulit"], "jawaban": 0, "pembahasan": "Ginjal menyaring darah dan membentuk urine.", "id": "S033"}, {"kelas": 5, "topik": "Organ Tubuh Manusia", "soal": "Sari makanan diserap terutama di …", "pilihan": ["Mulut saja", "Usus halus", "Kerongkongan", "Anus"], "jawaban": 1, "pembahasan": "Usus halus menyerap sari makanan ke dalam darah.", "id": "S034"}, {"kelas": 5, "topik": "Organ Tubuh Manusia", "soal": "Otak berfungsi untuk …", "pilihan": ["Memompa darah", "Menyaring urine", "Mengatur dan mengendalikan tubuh", "Menghasilkan empedu"], "jawaban": 2, "pembahasan": "Otak mengatur pikiran, gerakan, dan kerja organ tubuh.", "id": "S035"}, {"kelas": 5, "topik": "Rantai Makanan", "soal": "Dalam rantai makanan, tumbuhan berperan sebagai …", "pilihan": ["Konsumen", "Pengurai", "Predator", "Produsen"], "jawaban": 3, "pembahasan": "Tumbuhan membuat makanan sendiri sehingga disebut produsen.", "id": "S036"}, {"kelas": 5, "topik": "Rantai Makanan", "soal": "Hewan pemakan hewan lain disebut …", "pilihan": ["Karnivora", "Herbivora", "Produsen", "Pengurai"], "jawaban": 0, "pembahasan": "Karnivora adalah hewan pemakan daging atau hewan lain.", "id": "S037"}, {"kelas": 5, "topik": "Rantai Makanan", "soal": "Organisme yang menguraikan sisa makhluk hidup adalah …", "pilihan": ["Rumput", "Bakteri dan jamur", "Kelinci", "Elang"], "jawaban": 1, "pembahasan": "Bakteri dan jamur menguraikan sisa makhluk hidup menjadi zat yang kembali ke tanah.", "id": "S038"}, {"kelas": 5, "topik": "Rantai Makanan", "soal": "Urutan rantai makanan yang benar adalah …", "pilihan": ["Ular → katak → belalang → rumput", "Belalang → rumput → ular → katak", "Rumput → belalang → katak → ular", "Katak → rumput → ular → belalang"], "jawaban": 2, "pembahasan": "Rumput dimakan belalang, belalang dimakan katak, lalu katak dimakan ular.", "id": "S039"}, {"kelas": 5, "topik": "Rantai Makanan", "soal": "Jika jumlah produsen berkurang, konsumen akan …", "pilihan": ["Bertambah tanpa batas", "Tidak terpengaruh", "Berubah jadi produsen", "Kekurangan makanan"], "jawaban": 3, "pembahasan": "Produsen adalah sumber makanan awal, jadi konsumen ikut kekurangan makanan jika produsen berkurang.", "id": "S040"}, {"kelas": 5, "topik": "Sifat Bahan", "soal": "Bahan yang mudah menghantarkan panas disebut …", "pilihan": ["Konduktor", "Isolator", "Transparan", "Lentur"], "jawaban": 0, "pembahasan": "Konduktor menghantarkan panas dengan baik, contohnya logam.", "id": "S041"}, {"kelas": 5, "topik": "Sifat Bahan", "soal": "Kayu dan plastik termasuk bahan …", "pilihan": ["Konduktor listrik baik", "Isolator panas", "Logam", "Magnet"], "jawaban": 1, "pembahasan": "Kayu dan plastik tidak mudah menghantarkan panas sehingga termasuk isolator.", "id": "S042"}, {"kelas": 5, "topik": "Sifat Bahan", "soal": "Kaca jendela bersifat …", "pilihan": ["Tidak tembus cahaya", "Menyerap semua cahaya", "Tembus cahaya", "Menghasilkan cahaya"], "jawaban": 2, "pembahasan": "Kaca bening dapat ditembus cahaya.", "id": "S043"}, {"kelas": 5, "topik": "Sifat Bahan", "soal": "Benda yang dapat ditarik magnet adalah …", "pilihan": ["Penghapus", "Sendok plastik", "Kertas", "Paku besi"], "jawaban": 3, "pembahasan": "Paku besi mengandung besi sehingga dapat ditarik magnet.", "id": "S044"}, {"kelas": 5, "topik": "Sifat Bahan", "soal": "Bahan yang mudah menyerap air adalah …", "pilihan": ["Spons", "Plastik", "Kaca", "Logam"], "jawaban": 0, "pembahasan": "Spons memiliki pori-pori yang mudah menyerap air.", "id": "S045"}, {"kelas": 5, "topik": "Listrik Sederhana", "soal": "Rangkaian listrik dapat menyalakan lampu jika rangkaiannya …", "pilihan": ["Terbuka", "Tertutup", "Tanpa sumber", "Tanpa kabel"], "jawaban": 1, "pembahasan": "Arus listrik mengalir pada rangkaian tertutup.", "id": "S046"}, {"kelas": 5, "topik": "Listrik Sederhana", "soal": "Sumber energi listrik pada senter adalah …", "pilihan": ["Saklar", "Kabel", "Baterai", "Lampu"], "jawaban": 2, "pembahasan": "Baterai menjadi sumber energi listrik pada senter.", "id": "S047"}, {"kelas": 5, "topik": "Listrik Sederhana", "soal": "Saklar berfungsi untuk …", "pilihan": ["Menyimpan air", "Menghasilkan bunyi", "Mengukur suhu", "Menyambung dan memutus arus"], "jawaban": 3, "pembahasan": "Saklar menyambung atau memutus aliran arus listrik.", "id": "S048"}, {"kelas": 5, "topik": "Listrik Sederhana", "soal": "Kabel listrik dilapisi plastik karena plastik bersifat …", "pilihan": ["Isolator", "Konduktor", "Magnet", "Tembus cahaya"], "jawaban": 0, "pembahasan": "Plastik adalah isolator sehingga aman dipakai sebagai pelapis kabel.", "id": "S049"}, {"kelas": 5, "topik": "Listrik Sederhana", "soal": "Rangkaian seri adalah rangkaian yang komponennya disusun …", "pilihan": ["Bercabang banyak", "Berurutan dalam satu jalur", "Tanpa baterai", "Tanpa lampu"], "jawaban": 1, "pembahasan": "Pada rangkaian seri, komponen tersusun berurutan dalam satu jalur arus.", "id": "S050"}, {"kelas": 5, "topik": "Cahaya & Bunyi", "soal": "Cahaya merambat …", "pilihan": ["Melengkung selalu", "Berputar", "Lurus", "Ke bawah saja"], "jawaban": 2, "pembahasan": "Cahaya merambat lurus.", "id": "S051"}, {"kelas": 5, "topik": "Cahaya & Bunyi", "soal": "Bayangan terbentuk karena cahaya …", "pilihan": ["Berhenti", "Berubah jadi bunyi", "Menjadi panas semua", "Terhalang benda"], "jawaban": 3, "pembahasan": "Bayangan terbentuk saat cahaya terhalang benda yang tidak tembus cahaya.", "id": "S052"}, {"kelas": 5, "topik": "Cahaya & Bunyi", "soal": "Bunyi dihasilkan oleh benda yang …", "pilihan": ["Bergetar", "Diam", "Membeku", "Berwarna"], "jawaban": 0, "pembahasan": "Bunyi berasal dari benda yang bergetar.", "id": "S053"}, {"kelas": 5, "topik": "Cahaya & Bunyi", "soal": "Bunyi merambat paling cepat melalui …", "pilihan": ["Udara", "Benda padat", "Ruang hampa", "Tidak ada perantara"], "jawaban": 1, "pembahasan": "Bunyi merambat paling cepat melalui benda padat dan tidak merambat di ruang hampa.", "id": "S054"}, {"kelas": 5, "topik": "Cahaya & Bunyi", "soal": "Gitar menghasilkan bunyi dari …", "pilihan": ["Kayu yang diam", "Warna gitar", "Senar yang bergetar", "Lubang udara saja"], "jawaban": 2, "pembahasan": "Senar gitar yang dipetik bergetar dan menghasilkan bunyi.", "id": "S055"}, {"kelas": 5, "topik": "Tata Surya", "soal": "Planet terdekat dari Matahari adalah …", "pilihan": ["Venus", "Bumi", "Mars", "Merkurius"], "jawaban": 3, "pembahasan": "Merkurius adalah planet yang paling dekat dengan Matahari.", "id": "S056"}, {"kelas": 5, "topik": "Tata Surya", "soal": "Planet yang dijuluki Planet Merah adalah …", "pilihan": ["Mars", "Jupiter", "Saturnus", "Neptunus"], "jawaban": 0, "pembahasan": "Mars tampak kemerahan sehingga dijuluki Planet Merah.", "id": "S057"}, {"kelas": 5, "topik": "Tata Surya", "soal": "Satelit alami Bumi adalah …", "pilihan": ["Matahari", "Bulan", "Venus", "Titan"], "jawaban": 1, "pembahasan": "Bulan adalah satelit alami Bumi.", "id": "S058"}, {"kelas": 5, "topik": "Tata Surya", "soal": "Planet terbesar di tata surya adalah …", "pilihan": ["Bumi", "Mars", "Jupiter", "Merkurius"], "jawaban": 2, "pembahasan": "Jupiter adalah planet terbesar di tata surya.", "id": "S059"}, {"kelas": 5, "topik": "Tata Surya", "soal": "Bumi berputar pada porosnya disebut …", "pilihan": ["Revolusi", "Orbit", "Gerhana", "Rotasi"], "jawaban": 3, "pembahasan": "Rotasi adalah perputaran Bumi pada porosnya.", "id": "S060"}, {"kelas": 6, "topik": "Perkembangbiakan Makhluk Hidup", "soal": "Perkembangbiakan tumbuhan dengan biji disebut perkembangbiakan …", "pilihan": ["Generatif", "Vegetatif alami", "Vegetatif buatan", "Fragmentasi"], "jawaban": 0, "pembahasan": "Perkembangbiakan generatif terjadi melalui biji hasil penyerbukan dan pembuahan.", "id": "S061"}, {"kelas": 6, "topik": "Perkembangbiakan Makhluk Hidup", "soal": "Cangkok dan stek termasuk perkembangbiakan …", "pilihan": ["Generatif", "Vegetatif buatan", "Ovipar", "Vivipar"], "jawaban": 1, "pembahasan": "Cangkok dan stek dilakukan dengan bantuan manusia sehingga disebut vegetatif buatan.", "id": "S062"}, {"kelas": 6, "topik": "Perkembangbiakan Makhluk Hidup", "soal": "Hewan yang melahirkan anaknya disebut …", "pilihan": ["Ovipar", "Ovovivipar", "Vivipar", "Herbivora"], "jawaban": 2, "pembahasan": "Vivipar adalah hewan yang melahirkan anak.", "id": "S063"}, {"kelas": 6, "topik": "Perkembangbiakan Makhluk Hidup", "soal": "Ayam berkembang biak dengan cara …", "pilihan": ["Melahirkan", "Membelah diri", "Bertunas", "Bertelur"], "jawaban": 3, "pembahasan": "Ayam berkembang biak dengan bertelur.", "id": "S064"}, {"kelas": 6, "topik": "Perkembangbiakan Makhluk Hidup", "soal": "Tumbuhan yang berkembang biak dengan tunas contohnya …", "pilihan": ["Pisang", "Jagung", "Padi", "Mangga"], "jawaban": 0, "pembahasan": "Pisang berkembang biak dengan tunas yang tumbuh di dekat batang induk.", "id": "S065"}, {"kelas": 6, "topik": "Ekosistem & Keseimbangan", "soal": "Kumpulan makhluk hidup dan lingkungannya yang saling berinteraksi disebut …", "pilihan": ["Populasi", "Ekosistem", "Individu", "Habitat saja"], "jawaban": 1, "pembahasan": "Ekosistem terdiri atas makhluk hidup dan lingkungan yang saling berhubungan.", "id": "S066"}, {"kelas": 6, "topik": "Ekosistem & Keseimbangan", "soal": "Jika ular banyak diburu, populasi tikus dapat …", "pilihan": ["Berkurang", "Hilang", "Bertambah", "Tetap selalu"], "jawaban": 2, "pembahasan": "Ular memakan tikus, jadi tikus dapat bertambah jika ular berkurang.", "id": "S067"}, {"kelas": 6, "topik": "Ekosistem & Keseimbangan", "soal": "Penebangan hutan berlebihan dapat menyebabkan …", "pilihan": ["Udara makin bersih", "Tanah makin subur selalu", "Hewan bertambah", "Banjir dan erosi"], "jawaban": 3, "pembahasan": "Hutan yang gundul membuat tanah mudah tererosi dan air hujan cepat mengalir sehingga banjir lebih mudah terjadi.", "id": "S068"}, {"kelas": 6, "topik": "Ekosistem & Keseimbangan", "soal": "Makhluk hidup yang terancam punah perlu …", "pilihan": ["Dilindungi", "Diburu", "Dipindahkan sembarangan", "Diabaikan"], "jawaban": 0, "pembahasan": "Makhluk hidup langka perlu dilindungi agar tidak punah.", "id": "S069"}, {"kelas": 6, "topik": "Ekosistem & Keseimbangan", "soal": "Contoh hubungan saling menguntungkan adalah …", "pilihan": ["Kucing dan tikus", "Lebah dan bunga", "Ular dan katak", "Benalu dan pohon"], "jawaban": 1, "pembahasan": "Lebah mendapat nektar dari bunga, sedangkan bunga terbantu penyerbukannya.", "id": "S070"}, {"kelas": 6, "topik": "Magnet & Listrik", "soal": "Kutub magnet yang sama jika didekatkan akan …", "pilihan": ["Tarik-menarik", "Menyatu", "Tolak-menolak", "Hilang"], "jawaban": 2, "pembahasan": "Kutub magnet yang sama akan tolak-menolak.", "id": "S071"}, {"kelas": 6, "topik": "Magnet & Listrik", "soal": "Bagian magnet yang gaya tariknya paling kuat adalah …", "pilihan": ["Tengah magnet", "Sisi kayu", "Lapisan cat", "Kutub magnet"], "jawaban": 3, "pembahasan": "Gaya magnet paling kuat berada di kutub-kutubnya.", "id": "S072"}, {"kelas": 6, "topik": "Magnet & Listrik", "soal": "Alat yang menggunakan elektromagnet adalah …", "pilihan": ["Bel listrik", "Kompor gas", "Sepeda", "Jam pasir"], "jawaban": 0, "pembahasan": "Bel listrik menggunakan elektromagnet untuk menggerakkan pemukul bel.", "id": "S073"}, {"kelas": 6, "topik": "Magnet & Listrik", "soal": "Pada rangkaian luar baterai, arus listrik mengalir dari kutub …", "pilihan": ["Negatif ke positif", "Positif ke negatif", "Atas ke bawah selalu", "Kiri ke kanan selalu"], "jawaban": 1, "pembahasan": "Arus listrik pada rangkaian luar mengalir dari kutub positif ke kutub negatif.", "id": "S074"}, {"kelas": 6, "topik": "Magnet & Listrik", "soal": "Pada rangkaian paralel, lampu lain tetap menyala jika satu lampu putus karena …", "pilihan": ["Tidak ada baterai", "Arus berhenti", "Ada jalur lain", "Kabel putus semua"], "jawaban": 2, "pembahasan": "Rangkaian paralel memiliki lebih dari satu jalur arus.", "id": "S075"}, {"kelas": 6, "topik": "Perubahan Benda", "soal": "Perubahan yang menghasilkan zat baru disebut perubahan …", "pilihan": ["Fisika", "Wujud", "Bentuk", "Kimia"], "jawaban": 3, "pembahasan": "Perubahan kimia menghasilkan zat baru.", "id": "S076"}, {"kelas": 6, "topik": "Perubahan Benda", "soal": "Contoh perubahan kimia adalah …", "pilihan": ["Besi berkarat", "Es mencair", "Kertas disobek", "Air menguap"], "jawaban": 0, "pembahasan": "Besi berkarat membentuk zat baru sehingga termasuk perubahan kimia.", "id": "S077"}, {"kelas": 6, "topik": "Perubahan Benda", "soal": "Kertas yang dibakar berubah menjadi …", "pilihan": ["Kertas baru", "Abu dan asap", "Es", "Uap air saja"], "jawaban": 1, "pembahasan": "Pembakaran kertas menghasilkan abu, asap, dan gas.", "id": "S078"}, {"kelas": 6, "topik": "Perubahan Benda", "soal": "Perubahan fisika contohnya …", "pilihan": ["Kayu terbakar", "Susu menjadi basi", "Air membeku", "Besi berkarat"], "jawaban": 2, "pembahasan": "Air membeku hanya berubah wujud, zatnya tetap air.", "id": "S079"}, {"kelas": 6, "topik": "Perubahan Benda", "soal": "Ciri perubahan kimia dapat berupa …", "pilihan": ["Bentuk berubah saja", "Ukuran berubah saja", "Warna selalu tetap", "Terbentuk gas atau endapan"], "jawaban": 3, "pembahasan": "Perubahan kimia dapat ditandai terbentuknya gas, endapan, atau zat baru.", "id": "S080"}, {"kelas": 6, "topik": "Bumi, Bulan, dan Matahari", "soal": "Gerhana Matahari terjadi ketika …", "pilihan": ["Bulan berada di antara Matahari dan Bumi", "Bumi di antara Matahari dan Bulan", "Matahari di antara Bumi dan Bulan", "Bulan jauh dari Bumi"], "jawaban": 0, "pembahasan": "Gerhana Matahari terjadi saat Bulan berada di antara Matahari dan Bumi.", "id": "S081"}, {"kelas": 6, "topik": "Bumi, Bulan, dan Matahari", "soal": "Gerhana Bulan terjadi ketika …", "pilihan": ["Bulan di antara Matahari dan Bumi", "Bumi berada di antara Matahari dan Bulan", "Matahari di antara Bumi dan Bulan", "Bumi berhenti berputar"], "jawaban": 1, "pembahasan": "Gerhana Bulan terjadi saat Bumi berada di antara Matahari dan Bulan.", "id": "S082"}, {"kelas": 6, "topik": "Bumi, Bulan, dan Matahari", "soal": "Pergantian siang dan malam disebabkan oleh …", "pilihan": ["Revolusi Bulan", "Gerhana", "Rotasi Bumi", "Pasang surut"], "jawaban": 2, "pembahasan": "Rotasi Bumi menyebabkan bagian Bumi bergantian menghadap Matahari.", "id": "S083"}, {"kelas": 6, "topik": "Bumi, Bulan, dan Matahari", "soal": "Satu kali Bumi mengelilingi Matahari disebut …", "pilihan": ["Rotasi", "Orbit Bulan", "Gerhana", "Revolusi"], "jawaban": 3, "pembahasan": "Revolusi adalah peredaran Bumi mengelilingi Matahari.", "id": "S084"}, {"kelas": 6, "topik": "Bumi, Bulan, dan Matahari", "soal": "Fase Bulan berubah karena …", "pilihan": ["Bagian Bulan yang terkena cahaya Matahari tampak berbeda dari Bumi", "Bulan berubah bentuk", "Bulan menghasilkan cahaya sendiri", "Bumi menutup Bulan setiap malam"], "jawaban": 0, "pembahasan": "Fase Bulan berubah karena bagian Bulan yang terkena cahaya Matahari terlihat berbeda dari Bumi.", "id": "S085"}, {"kelas": 6, "topik": "Lingkungan & Teknologi Ramah", "soal": "Energi terbarukan contohnya …", "pilihan": ["Batu bara", "Energi surya", "Minyak bumi", "Gas alam"], "jawaban": 1, "pembahasan": "Energi surya berasal dari Matahari dan termasuk energi terbarukan.", "id": "S086"}, {"kelas": 6, "topik": "Lingkungan & Teknologi Ramah", "soal": "Panel surya mengubah energi cahaya Matahari menjadi …", "pilihan": ["Energi bunyi", "Energi gerak langsung", "Energi listrik", "Energi kimia makanan"], "jawaban": 2, "pembahasan": "Panel surya mengubah cahaya Matahari menjadi energi listrik.", "id": "S087"}, {"kelas": 6, "topik": "Lingkungan & Teknologi Ramah", "soal": "Kegiatan yang membantu mengurangi sampah plastik adalah …", "pilihan": ["Membuang plastik ke sungai", "Membakar semua sampah", "Menggunakan plastik sekali pakai terus", "Membawa tas belanja sendiri"], "jawaban": 3, "pembahasan": "Membawa tas belanja sendiri mengurangi pemakaian kantong plastik.", "id": "S088"}, {"kelas": 6, "topik": "Lingkungan & Teknologi Ramah", "soal": "Daur ulang berarti …", "pilihan": ["Mengolah kembali barang bekas menjadi barang berguna", "Membuang barang ke laut", "Menyimpan sampah selamanya", "Membakar semua barang"], "jawaban": 0, "pembahasan": "Daur ulang mengolah barang bekas menjadi barang yang berguna kembali.", "id": "S089"}, {"kelas": 6, "topik": "Lingkungan & Teknologi Ramah", "soal": "Teknologi ramah lingkungan bertujuan untuk …", "pilihan": ["Menambah polusi", "Mengurangi pencemaran", "Menghabiskan sumber daya", "Merusak habitat"], "jawaban": 1, "pembahasan": "Teknologi ramah lingkungan membantu mengurangi pencemaran dan menjaga lingkungan.", "id": "S090"}], "gratis_topik": {"4": "Makhluk Hidup & Lingkungannya", "5": "Organ Tubuh Manusia", "6": "Perkembangbiakan Makhluk Hidup"}};
+const KODE_HASH = ["19f0ffdd04d3495e0884ed1a0d9231b0eac2ad5628f068c947fa07701e9b1b6d", "90790e78a38b99949c5fa7c0101aa2c0e323976883e0bf6614e05b2d4490d301", "d8ceb10e02e5f0f3a321a10f561d1e18fceceb7a7db8c56ce4f31e3fcf26f1fe", "48678e6295574561b6e695229205c8664c73376b7af48276741a07f4e2a57fcb", "1b59bf63ac5040d2fa0150af61811739f6990647ec849cb8c8e74b3777444c47", "334a9b978a2ac487650f1cb155d385a93dac82f0b43d8a4436edcc655a0beb64", "1a740b4de675118b924a859352bfb901bbfd265b62d7d8d5ec71b286b456c6dc", "ca48943f8c4bcd880c56ea9e3177529b584eb622ca02deaf2aa0b32996089e27", "a39ca9f486c53c4dcf555f54d2ba67b0d7b34d4383bcd386d640d5c9c7dbae3a", "0934a8bafc6fd65aea16e0bd4b83afd7acddbe16d96566349bdb4e93022e008d", "4a1b44b8770a67d8c28388ac4b6d64c715becaeb09d88bcc46d0a5d1ad3d3244", "1bd16492bab5472e6b6ff1dc9f3362ad20eabac9777697d7877fd24ba4317673", "d538068b297176678ee9626381c313659e688062cead13c36ef804eb7a295d89", "326027187e50f698498a9e95bbe0aa16a014914bbe64d0ee7735eba1071f891f", "e4c4d4d90bed7c367d9dcdc688f966f6ca5abda81a3e053fa10799901c09ca91", "e68e7364ce144ea51a1c6d95ffa2c3abd870b7d8f77051a2217a2377a547ceb8", "01e99645972618aa8f375e9cadf93b33c113c2d171000936b0dfdd9ba08d9a88", "9ff92da0a5020110563caf2ea6ea502afb4f1067ac27bcba19e23478dd14fc4f", "2a6703d57fd4f3a19bb01595c14b095c1486c3de5b3e685bbe18d3f62f8133f6", "eb2bcf645892a57a102d2d1827cb3f7a4f3d043c78984b115d74ca07e1289a96"];
+const HARGA = "Rp29.000";
+const LINK_BELI = "https://linktr.ee/awwanmahda";
+const FAKTA = {
+  "4": "Coba amati: daun yang terkena cahaya biasanya tampak lebih hijau daripada daun yang selalu teduh.",
+  "5": "Coba dengarkan: bunyi bel sepeda terasa berbeda saat kamu menempelkan telinga ke meja kayu yang diketuk pelan.",
+  "6": "Coba perhatikan: fase Bulan berubah dari malam ke malam karena bagian yang terkena cahaya Matahari tampak berbeda dari Bumi."
+};
+let terbuka = localStorage.getItem("sainsseru_terbuka") === "1";
+let kelasAktif = 4;
+let progres = {};
+try { progres = JSON.parse(localStorage.getItem("sainsseru_progres") || "{}"); } catch(e){ progres = {}; }
+const app = document.getElementById("app");
+
+async function sha256hex(str){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+  }
+  return sha256js(str);
+}
+function sha256js(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bytes=[]; const utf8=unescape(encodeURIComponent(ascii));
+  for(let i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i));
+  const bitLen=bytes.length*8; bytes.push(0x80);
+  while((bytes.length%64)!==56) bytes.push(0);
+  for(let i=7;i>=0;i--) bytes.push(Math.floor(bitLen/Math.pow(2,i*8))%256);
+  for(let b=0;b<bytes.length;b+=64){
+    const w=new Array(64);
+    for(let t=0;t<16;t++) w[t]=(bytes[b+t*4]<<24)|(bytes[b+t*4+1]<<16)|(bytes[b+t*4+2]<<8)|bytes[b+t*4+3];
+    for(let t=16;t<64;t++){const s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);const s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0;}
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25);const ch=(e&f)^(~e&g);const t1=(h+S1+ch+K[t]+w[t])|0;const S0=rr(a,2)^rr(a,13)^rr(a,22);const mj=(a&bb)^(a&c)^(bb&c);const t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+    H=[(H[0]+a)|0,(H[1]+bb)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+
+function simpan(){ localStorage.setItem("sainsseru_progres", JSON.stringify(progres)); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function soalKelas(k){ return DATA.soal.filter(s => s.kelas === k); }
+function topikKelas(k){
+  const out = [];
+  soalKelas(k).forEach(s => { if (!out.includes(s.topik)) out.push(s.topik); });
+  return out;
+}
+function gratisTopik(k, t){ return DATA.gratis_topik[String(k)] === t; }
+
+function tampilBeranda(){
+  document.getElementById("badge").textContent = terbuka ? "Akses Penuh" : "Demo Gratis";
+  document.getElementById("badge").className = "badge" + (terbuka ? " penuh" : "");
+  let h = `<div class="card"><h2>Yuk jelajahi sains!</h2>
+    <p class="note">Pilih kelasmu, lalu kerjakan latihan IPA per topik. Setiap soal ada pembahasannya. Topik pertama tiap kelas gratis.</p>
+    <div class="fakta"><b>Fakta seru kelas ${kelasAktif}:</b> ${esc(FAKTA[String(kelasAktif)])}</div>
+    <div class="kelas-row">${[4,5,6].map(k => `<button class="kelas-btn ${k===kelasAktif?"aktif":""}" onclick="pilihKelas(${k})">Kelas ${k}</button>`).join("")}</div>
+    <div class="tumpuk">
+      <button class="btn lebar" onclick="mulaiTryout()">⚡ Tryout Mini Gratis (6 soal)</button>
+      <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button>
+    </div></div>`;
+  topikKelas(kelasAktif).forEach((t, ti) => {
+    const kunci = !gratisTopik(kelasAktif, t) && !terbuka;
+    const p = progres[kelasAktif + "|" + t];
+    const meta = p ? `Skor terbaik: ${p.benar}/${p.total}` : `5 soal latihan`;
+    h += `<button class="topik" onclick="bukaTopik('${esc(t).replace(/'/g,"\\'")}')"><span class="info"><span class="nama">${ti+1}. ${esc(t)}</span><br><span class="meta">${meta}</span></span><span class="chip ${kunci?"kunci":"gratis"}">${kunci?"🔒 Terkunci":"Gratis"}</span></button>`;
+  });
+  if (!terbuka){
+    h += `<div class="card"><h3>Buka semua topik</h3>
+      <p class="note">Sekali bayar ${HARGA} untuk akses penuh edisi ini (kelas 4, 5, dan 6). Sudah punya kode akses? Masukkan di bawah.</p>
+      <input class="kode" id="inpKode" placeholder="Kode akses" autocomplete="off">
+      <div class="tumpuk"><button class="btn lebar" onclick="cekKode()">Aktifkan Kode</button>
+      <a class="btn ghost lebar" href="${LINK_BELI}" target="_blank" rel="noopener">Beli Kode Akses — ${HARGA}</a></div>
+      <p class="note" id="pesanKode"></p></div>`;
+  }
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+function pilihKelas(k){ kelasAktif = k; tampilBeranda(); }
+
+async function cekKode(){
+  const nilai = document.getElementById("inpKode").value.trim().toUpperCase();
+  if (!nilai) return;
+  const h = await sha256hex(nilai);
+  if (KODE_HASH.includes(h)){
+    terbuka = true; localStorage.setItem("sainsseru_terbuka","1"); tampilBeranda();
+  } else {
+    document.getElementById("pesanKode").textContent = "Kode tidak dikenali. Periksa kembali penulisannya.";
+  }
+}
+
+let sesi = null;
+function bukaTopik(t){
+  if (!gratisTopik(kelasAktif, t) && !terbuka){ tampilBeranda(); document.getElementById("inpKode")?.focus(); return; }
+  sesi = {judul: "Kelas " + kelasAktif + " — " + t, soal: soalKelas(kelasAktif).filter(s => s.topik === t), idx: 0, benar: 0, kunci: kelasAktif + "|" + t};
+  tampilSoal();
+}
+function acak(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function mulaiTryout(){
+  const bebas = soalKelas(kelasAktif).filter(s => gratisTopik(kelasAktif, s.topik) || terbuka);
+  sesi = {judul: "Tryout Mini Kelas " + kelasAktif, soal: acak(bebas).slice(0, 6), idx: 0, benar: 0};
+  tampilSoal();
+}
+
+function tampilSoal(){
+  const q = sesi.soal[sesi.idx];
+  let h = `<div class="card"><h3>${esc(sesi.judul)}</h3>
+    <p class="note">Soal ${sesi.idx+1} dari ${sesi.soal.length}</p>
+    <div class="bar"><i style="width:${(sesi.idx/sesi.soal.length)*100}%"></i></div>
+    <p class="soal-teks">${esc(q.soal)}</p><div id="opsi">`;
+  q.pilihan.forEach((o, i) => { h += `<button class="opsi" onclick="jawab(${i})">${"ABCD"[i]}. ${esc(o)}</button>`; });
+  h += `</div><div id="pembahasan"></div>
+    <div class="tumpuk"><button class="btn ghost lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+function jawab(i){
+  const q = sesi.soal[sesi.idx];
+  const benar = i === q.jawaban;
+  if (benar) sesi.benar++;
+  document.querySelectorAll(".opsi").forEach((el, j) => {
+    el.disabled = true;
+    if (j === q.jawaban) el.classList.add("benar");
+    else if (j === i) el.classList.add("salah");
+  });
+  const terakhir = sesi.idx === sesi.soal.length - 1;
+  document.getElementById("pembahasan").innerHTML =
+    `<div class="pembahasan"><b>${benar ? "✅ Benar!" : "❌ Belum tepat."}</b> Jawaban: ${"ABCD"[q.jawaban]}. ${esc(q.pilihan[q.jawaban])}<br>${esc(q.pembahasan)}</div>
+     <div class="tumpuk"><button class="btn lebar" onclick="${terakhir ? "selesai()" : "lanjut()"}">${terakhir ? "Lihat Hasil" : "Soal Berikutnya"}</button></div>`;
+}
+function lanjut(){ sesi.idx++; tampilSoal(); }
+
+function selesai(){
+  const total = sesi.soal.length, benar = sesi.benar;
+  if (sesi.kunci){
+    const lama = progres[sesi.kunci];
+    if (!lama || benar > lama.benar) progres[sesi.kunci] = {benar, total};
+    simpan();
+  }
+  const persen = Math.round(benar/total*100);
+  const bintang = persen >= 80 ? "⭐⭐⭐" : persen >= 50 ? "⭐⭐" : "⭐";
+  app.innerHTML = `<div class="card"><h2 style="text-align:center">${esc(sesi.judul)} Selesai</h2>
+    <div class="bintang">${bintang}</div>
+    <div class="skor-besar">${benar}/${total}</div>
+    <p class="note" style="text-align:center">Skor ${persen}% — ${persen>=80?"hebat, kamu menguasai topik ini!":persen>=50?"bagus, ulangi soal yang salah ya.":"tidak apa-apa, coba lagi pelan-pelan ya."}</p>
+    <div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button>
+    <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+function tampilAnalisis(){
+  let h = `<div class="card"><h2>📊 Kemajuanku — Kelas ${kelasAktif}</h2><p class="note">Skor terbaikmu di tiap topik. Bar merah atau kuning artinya topik itu perlu diulang.</p></div>`;
+  topikKelas(kelasAktif).forEach(t => {
+    const p = progres[kelasAktif + "|" + t];
+    const pct = p ? Math.round(p.benar/p.total*100) : 0;
+    const kelas = !p ? "" : pct >= 80 ? "ok" : pct >= 50 ? "warn" : "low";
+    h += `<div class="card" style="padding:12px 16px"><b>${esc(t)}</b><div class="note">${p ? `Skor terbaik ${p.benar}/${p.total} (${pct}%)` : "Belum dikerjakan"}</div><div class="bar ${kelas}"><i style="width:${pct}%"></i></div></div>`;
+  });
+  h += `<div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+tampilBeranda();
+if ("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
